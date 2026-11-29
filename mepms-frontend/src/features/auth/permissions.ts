@@ -1,0 +1,50 @@
+/**
+ * Granular RBAC permission codes matching Flyway migration V002__seed_permissions_and_admin.sql.
+ * Frontend permission checks are for presentation and UX only; backend API authorization is authoritative.
+ */
+export const PERMISSIONS = {
+  // Identity & Audit
+  USER_READ: 'USER_READ',
+  USER_WRITE: 'USER_WRITE',
+  ROLE_READ: 'ROLE_READ',
+  ROLE_WRITE: 'ROLE_WRITE',
+  AUDIT_READ: 'AUDIT_READ',
+
+  // Master Data
+  MASTER_DATA_READ: 'MASTER_DATA_READ',
+  MASTER_DATA_WRITE: 'MASTER_DATA_WRITE',
+  BUYER_READ: 'BUYER_READ',
+  BUYER_WRITE: 'BUYER_WRITE',
+  STYLE_READ: 'STYLE_READ',
+  STYLE_WRITE: 'STYLE_WRITE',
+  MATERIAL_READ: 'MATERIAL_READ',
+  MATERIAL_WRITE: 'MATERIAL_WRITE',
+
+  // Commercial & Planning
+  ORDER_READ: 'ORDER_READ',
+  ORDER_WRITE: 'ORDER_WRITE',
+  ORDER_APPROVE: 'ORDER_APPROVE',
+  BOM_READ: 'BOM_READ',
+  BOM_WRITE: 'BOM_WRITE',
+  BOM_APPROVE: 'BOM_APPROVE',
+  MRP_RUN: 'MRP_RUN',
+  INVENTORY_READ: 'INVENTORY_READ',
+  INVENTORY_WRITE: 'INVENTORY_WRITE',
+  PLANNING_READ: 'PLANNING_READ',
+  PLANNING_WRITE: 'PLANNING_WRITE',
+
+  // Production Floor, QC & Dispatch
+  CUTTING_READ: 'CUTTING_READ',
+  CUTTING_WRITE: 'CUTTING_WRITE',
+  SEWING_READ: 'SEWING_READ',
+  SEWING_WRITE: 'SEWING_WRITE',
+  QC_READ: 'QC_READ',
+  QC_WRITE: 'QC_WRITE',
+  FG_READ: 'FG_READ',
+  FG_WRITE: 'FG_WRITE',
+  SHIPMENT_READ: 'SHIPMENT_READ',
+  SHIPMENT_WRITE: 'SHIPMENT_WRITE',
+  REPORT_READ: 'REPORT_READ',
+} as const;
+
+export type PermissionCode = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];

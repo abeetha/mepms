@@ -1,0 +1,24 @@
+package com.mepms.common.audit;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+public interface AuditLogRepository extends JpaRepository<AuditLog, Long> {
+
+    @Query("""
+            SELECT a FROM AuditLog a
+            WHERE (:module IS NULL OR a.module = :module)
+              AND (:action IS NULL OR a.action = :action)
+              AND (:actor IS NULL OR LOWER(a.actorUsername) LIKE LOWER(CONCAT('%', :actor, '%')))
+            ORDER BY a.occurredAt DESC
+            """)
+    Page<AuditLog> search(
+            @Param("module") String module,
+            @Param("action") String action,
+            @Param("actor") String actor,
+            Pageable pageable
+    );
+}

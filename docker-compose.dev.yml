@@ -1,0 +1,23 @@
+name: mepms-dev
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: mepms-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-mepms_dev}
+      POSTGRES_USER: ${DB_USER:-mepms_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-mepms_dev_password}
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - mepms_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-mepms_user} -d ${DB_NAME:-mepms_dev}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mepms_pg_data:

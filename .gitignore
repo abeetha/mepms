@@ -1,0 +1,29 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Java / Maven (mepms-api)
+mepms-api/target/
+mepms-api/.mvn/timing.properties
+!mepms-api/.mvn/wrapper/maven-wrapper.jar
+*.log
+
+# Node / Vite (mepms-frontend)
+mepms-frontend/node_modules/
+mepms-frontend/dist/
+mepms-frontend/dist-ssr/
+mepms-frontend/.vite/
+mepms-frontend/coverage/
+mepms-frontend/playwright-report/
+mepms-frontend/test-results/
