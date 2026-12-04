@@ -1,5 +1,6 @@
 package com.mepms.common.audit;
 
+import com.mepms.common.api.PaginationSupport;
 import com.mepms.common.security.MepmsUserPrincipal;
 import java.time.Instant;
 import java.util.UUID;
@@ -55,10 +56,14 @@ public class AuditService {
 
     @Transactional(readOnly = true)
     public Page<AuditLogResponse> search(String module, String action, String actor, Pageable pageable) {
-        String normalizedModule = (module != null && !module.isBlank()) ? module.trim().toUpperCase() : null;
-        String normalizedAction = (action != null && !action.isBlank()) ? action.trim().toUpperCase() : null;
-        String normalizedActor = (actor != null && !actor.isBlank()) ? actor.trim() : null;
-        return auditLogRepository.search(normalizedModule, normalizedAction, normalizedActor, pageable)
+        String normalizedModule = PaginationSupport.normalizeExactFilter(
+                module,
+                PaginationSupport.MAX_MODULE_FILTER_LENGTH,
+                "Module"
+        );
+        String normalizedAction = PaginationSupport.normalizeExactFilter(action, 40, "Action");
+        String actorPattern = PaginationSupport.toContainsLikePattern(actor);
+        return auditLogRepository.searchFiltered(normalizedModule, normalizedAction, actorPattern, pageable)
                 .map(AuditLogResponse::from);
     }
 

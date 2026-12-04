@@ -12,7 +12,7 @@ services:
     ports:
       - "${DB_PORT:-5433}:5432"
     volumes:
-      - mepms_pg_data:/var/lib/postgresql/data
+      - mepms_pg_data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-mepms_user} -d ${DB_NAME:-mepms_dev}"]
       interval: 5s

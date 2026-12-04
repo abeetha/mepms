@@ -12,13 +12,26 @@ public interface AuditLogRepository extends JpaRepository<AuditLog, Long> {
             SELECT a FROM AuditLog a
             WHERE (:module IS NULL OR a.module = :module)
               AND (:action IS NULL OR a.action = :action)
-              AND (:actor IS NULL OR LOWER(a.actorUsername) LIKE LOWER(CONCAT('%', :actor, '%')))
-            ORDER BY a.occurredAt DESC
+              AND (:actor IS NULL OR LOWER(a.actorUsername) LIKE CONCAT('%', LOWER(CAST(:actor AS string)), '%'))
+            ORDER BY a.occurredAt DESC, a.id DESC
             """)
     Page<AuditLog> search(
             @Param("module") String module,
             @Param("action") String action,
             @Param("actor") String actor,
+            Pageable pageable
+    );
+
+    @Query("""
+            SELECT a FROM AuditLog a
+            WHERE (:module IS NULL OR a.module = :module)
+              AND (:action IS NULL OR a.action = :action)
+              AND (:actorPattern IS NULL OR LOWER(a.actorUsername) LIKE :actorPattern ESCAPE '!')
+            """)
+    Page<AuditLog> searchFiltered(
+            @Param("module") String module,
+            @Param("action") String action,
+            @Param("actorPattern") String actorPattern,
             Pageable pageable
     );
 }
