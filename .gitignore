@@ -8,10 +8,10 @@ Thumbs.db
 *.swp
 *.swo
 
-# Environment
+# Environment & Secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # Java / Maven (mepms-api)
 mepms-api/target/
